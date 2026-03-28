@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>This Method is Paying Regular People $300+/Day — No Experience Needed</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #f5c842;
+    --gold-deep: #e0a800;
+    --dark: #0d0d0d;
+    --dark2: #161616;
+    --dark3: #1f1f1f;
+    --text: #f0ece3;
+    --muted: #a09d95;
+    --green: #21c55d;
+    --red: #ff4444;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* TOP ALERT BAR */
+  .alert-bar {
+    background: var(--red);
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    animation: pulse-bar 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-bar {
+    0%, 100% { background: var(--red); }
+    50% { background: #cc0000; }
+  }
+
+  .alert-bar span { color: #fff; }
+  .alert-bar .blink { animation: blink 1s step-start infinite; margin-right: 6px; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 48px 20px 0;
+    position: relative;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(245,200,66,0.12);
+    border: 1px solid rgba(245,200,66,0.35);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 8vw, 90px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: #fff;
+    max-width: 900px;
+    margin: 0 auto 20px;
+  }
+
+  h1 .highlight {
+    color: var(--gold);
+    position: relative;
+    display: inline-block;
+  }
+
+  h1 .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 2px;
+    transform: scaleX(0);
+    animation: underline-in 0.6s ease 0.8s forwards;
+  }
+
+  @keyframes underline-in { to { transform: scaleX(1); } }
+
+  .sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  /* SOCIAL PROOF TICKER */
+  .ticker-wrap {
+    background: var(--dark3);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 12px 0;
+    overflow: hidden;
+    position: relative;
+    margin: 0 0 48px;
+  }
+
+  .ticker-wrap::before, .ticker-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+  }
+  .ticker-wrap::before { left: 0; background: linear-gradient(to right, var(--dark), transparent); }
+  .ticker-wrap::after { right: 0; background: linear-gradient(to left, var(--dark), transparent); }
+
+  .ticker {
+    display: flex;
+    gap: 60px;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .ticker-item .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; animation: glow 2s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { box-shadow: 0 0 4px var(--green); } 50% { box-shadow: 0 0 12px var(--green); } }
+  .ticker-item strong { color: var(--text); }
+
+  /* MAIN CONTENT */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* PROOF IMAGE MOCK */
+  .proof-block {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .proof-block::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(245,200,66,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .proof-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 800;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .proof-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .earnings-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .earn-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 16px 20px;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+  }
+
+  .earn-card .amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--green);
+    letter-spacing: 0.02em;
+  }
+
+  .earn-card .period {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .testimonial {
+    background: var(--dark2);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .testimonial .author {
+    margin-top: 10px;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .author-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f5c842, #e07b00);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-style: normal;
+    color: #000;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* STEPS */
+  .steps-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.04em;
+    text-align: center;
+    margin-bottom: 28px;
+    color: #fff;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 44px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: border-color 0.2s;
+  }
+
+  .step:hover { border-color: rgba(245,200,66,0.25); }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 32px;
+  }
+
+  .step-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .step-text p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* URGENCY */
+  .urgency-box {
+    background: linear-gradient(135deg, rgba(245,200,66,0.08) 0%, rgba(224,120,0,0.08) 100%);
+    border: 1px solid rgba(245,200,66,0.25);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    text-align: center;
+  }
+
+  .urgency-box .spots {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--red);
+    line-height: 1;
+    animation: shake 4s ease-in-out infinite;
+  }
+
+  @keyframes shake {
+    0%,90%,100% { transform: translateX(0); }
+    92% { transform: translateX(-3px); }
+    94% { transform: translateX(3px); }
+    96% { transform: translateX(-2px); }
+    98% { transform: translateX(2px); }
+  }
+
+  .urgency-box p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  .urgency-box p strong { color: var(--text); }
+
+  /* CTA BUTTON */
+  .cta-wrap {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+    color: #000;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 900;
+    font-size: clamp(16px, 2.5vw, 20px);
+    padding: 20px 44px;
+    border-radius: 60px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(245,200,66,0.4), 0 0 0 0 rgba(245,200,66,0.4);
+    animation: cta-pulse 2.5s ease-in-out infinite;
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.01em;
+  }
+
+  @keyframes cta-pulse {
+    0%, 100% { box-shadow: 0 8px 40px rgba(245,200,66,0.4), 0 0 0 0 rgba(245,200,66,0.3); }
+    50% { box-shadow: 0 8px 60px rgba(245,200,66,0.6), 0 0 0 12px rgba(245,200,66,0); }
+  }
+
+  .cta-btn:hover { transform: translateY(-2px) scale(1.02); }
+  .cta-btn:active { transform: scale(0.98); }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.25), transparent);
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer { to { left: 160%; } }
+
+  .cta-arrow {
+    font-size: 22px;
+    animation: arrow-bounce 1s ease-in-out infinite;
+  }
+
+  @keyframes arrow-bounce {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+  }
+
+  .cta-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .cta-sub .lock { font-size: 14px; }
+
+  /* REDIRECT COUNTDOWN */
+  .redirect-bar {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 16px 24px;
+    margin-bottom: 36px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .redirect-bar strong { color: var(--gold); font-size: 15px; }
+
+  .progress-outer {
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    height: 6px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+
+  .progress-inner {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold-deep), var(--gold));
+    border-radius: 6px;
+    width: 100%;
+    animation: drain 8s linear forwards;
+    transform-origin: left;
+  }
+
+  @keyframes drain { to { width: 0%; } }
+
+  /* FOOTER TRUST */
+  .trust-row {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .trust-item span { font-size: 18px; }
+
+  /* ENTRANCE ANIMATIONS */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .header { animation: fade-up 0.6s ease both; }
+  .ticker-wrap { animation: fade-up 0.6s ease 0.1s both; }
+  .proof-block { animation: fade-up 0.6s ease 0.2s both; }
+  .steps { animation: fade-up 0.6s ease 0.3s both; }
+  .urgency-box { animation: fade-up 0.6s ease 0.4s both; }
+  .cta-wrap { animation: fade-up 0.6s ease 0.5s both; }
+  .redirect-bar { animation: fade-up 0.6s ease 0.6s both; }
+
+  /* MOBILE */
+  @media (max-width: 520px) {
+    .earnings-row { gap: 10px; }
+    .cta-btn { padding: 18px 28px; width: 100%; }
+    .step { flex-direction: row; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP ALERT -->
+<div class="alert-bar">
+  <span><span class="blink">⚠</span> WARNING: Limited spots available — this page closes when quota is full</span>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="badge">🔥 Trending — 47,291 people viewed this today</div>
+  <h1>Regular People Are Quietly Earning <span class="highlight">$300–$500/Day</span> With This Simple Method</h1>
+  <p class="sub">No degree. No boss. No experience needed. Just a phone or laptop and 2 hours a day — see exactly how they're doing it.</p>
+</div>
+
+<!-- SOCIAL PROOF TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item"><div class="dot"></div><strong>Rahul M.</strong> just earned $312 today</div>
+    <div class="ticker-item"><div class="dot"></div><strong>Sara K.</strong> withdrew $1,240 this week</div>
+    <div class="ticker-item"><div class="dot"></div><strong>James T.</strong> made his first $200 in 3 hours</div>
+    <div class="ticker-item"><div class="dot"></div><strong>Priya S.</strong> quit her job after 2 months</div>
+    <div class="ticker-item"><div class="dot"></div><strong>Carlos R.</strong> earning $480/day consistently</div>
+    <div class="ticker-item"><div class="dot"></div><strong>Linda W.</strong> hit $5,000 this month</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="ticker-item"><div class="dot"></div><strong>Rahul M.</strong> just earned $312 today</div>
+    <div class="ticker-item"><div class="dot"></div><strong>Sara K.</strong> withdrew $1,240 this week</div>
+    <div class="ticker-item"><div class="dot"></div><strong>James T.</strong> made his first $200 in 3 hours</div>
+    <div class="ticker-item"><div class="dot"></div><strong>Priya S.</strong> quit her job after 2 months</div>
+    <div class="ticker-item"><div class="dot"></div><strong>Carlos R.</strong> earning $480/day consistently</div>
+    <div class="ticker-item"><div class="dot"></div><strong>Linda W.</strong> hit $5,000 this month</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- PROOF BLOCK -->
+  <div class="proof-block">
+    <div class="proof-label">Verified Earnings — Real Users</div>
+    <div class="earnings-row">
+      <div class="earn-card">
+        <div class="amount">$317</div>
+        <div class="period">Today (avg)</div>
+      </div>
+      <div class="earn-card">
+        <div class="amount">$2,180</div>
+        <div class="period">This Week</div>
+      </div>
+      <div class="earn-card">
+        <div class="amount">$8,940</div>
+        <div class="period">This Month</div>
+      </div>
+    </div>
+    <div class="testimonial">
+      "I was skeptical at first — honestly thought it was another scam. But within my first week I had already made back 10x what I put in. Now I'm making more in a day than I used to in a week at my old retail job."
+      <div class="author">
+        <div class="author-avatar">J</div>
+        James T., 28 — Florida, USA ✅ Verified Member
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="steps-title">HOW IT WORKS IN 3 STEPS</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-text">
+        <strong>Click the button below & access the free training</strong>
+        <p>Get instant access to the exact blueprint thousands of people are already using — no credit card, no catch.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-text">
+        <strong>Follow the simple step-by-step setup (takes ~20 minutes)</strong>
+        <p>Everything is laid out for beginners. You'll be fully set up in under an hour, even if you've never done this before.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-text">
+        <strong>Start seeing results — often within 24–48 hours</strong>
+        <p>Most people see their first earnings within 2 days. Many go on to replace their full income within weeks.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- URGENCY -->
+  <div class="urgency-box">
+    <div class="spots" id="spots-count">11</div>
+    <p><strong>free spots remaining</strong> for today's session<br>Once this closes, the next opening is in <strong>48 hours</strong>.</p>
+  </div>
+
+  <!-- REDIRECT COUNTDOWN -->
+  <div class="redirect-bar">
+    This page auto-advances to the access portal in <strong><span id="countdown">8</span> seconds</strong> — or click the button now to get instant access.
+    <div class="progress-outer">
+      <div class="progress-inner" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <a class="cta-btn" href="https://omg10.com/4/10415830" target="_blank" rel="noopener">
+      YES — Show Me The Method Now <span class="cta-arrow">→</span>
+    </a>
+    <div class="cta-sub"><span class="lock">🔒</span> 100% Free Access · No Credit Card · Takes 60 Seconds</div>
+  </div>
+
+  <!-- TRUST ROW -->
+  <div class="trust-row">
+    <div class="trust-item"><span>✅</span> 100% Beginner Friendly</div>
+    <div class="trust-item"><span>🌍</span> Works Worldwide</div>
+    <div class="trust-item"><span>📱</span> Phone or Laptop</div>
+    <div class="trust-item"><span>⚡</span> Instant Access</div>
+  </div>
+
+</div>
+
+<script>
+  // ── 8-SECOND AUTO REDIRECT ──
+  const TARGET = 'https://omg10.com/4/10415830';
+  let seconds = 8;
+  const countdownEl = document.getElementById('countdown');
+
+  const timer = setInterval(() => {
+    seconds--;
+    if (countdownEl) countdownEl.textContent = seconds;
+    if (seconds <= 0) {
+      clearInterval(timer);
+      window.location.href = TARGET;
+    }
+  }, 1000);
+
+  // ── SPOTS COUNTER (fake urgency, counts down slowly) ──
+  let spots = 11;
+  const spotsEl = document.getElementById('spots-count');
+
+  const spotsTimer = setInterval(() => {
+    if (spots > 3) {
+      spots--;
+      if (spotsEl) spotsEl.textContent = spots;
+    } else {
+      clearInterval(spotsTimer);
+    }
+  }, 12000);
+
+  // ── STOP REDIRECT IF USER CLICKS CTA ──
+  document.querySelector('.cta-btn').addEventListener('click', () => {
+    clearInterval(timer);
+  });
+</script>
+
+</body>
+</html>
